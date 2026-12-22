@@ -169,6 +169,14 @@ def test_replace_punct():
     assert cleantext.clean(text, no_punct=True, replace_with_punct=" ") == proc_text
 
 
+def test_replace_punct_multiple_tokens():
+    text = "A-B.C"
+    assert cleantext.replace_punct(text, " ") == "A B C"
+    assert cleantext.replace_punct(text, "|") == "A|B|C"
+    assert cleantext.replace_punct(text, " ") == "A B C"
+    assert cleantext.replace_punct(text, "") == cleantext.remove_punct(text)
+
+
 def test_replace_currency_symbols():
     tests = [
         (
