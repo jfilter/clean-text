@@ -5,10 +5,8 @@ Clean your text to create normalized text represenations.
 import logging
 import os
 import re
-import sys
-from functools import partial
+from functools import lru_cache, partial
 from multiprocessing import Pool
-from unicodedata import category
 
 import emoji
 from emoji import demojize, emojize
@@ -184,16 +182,18 @@ def replace_currency_symbols(text, replace_with="<CUR>"):
         return constants.CURRENCY_REGEX.sub(replace_with, text)
 
 
+@lru_cache(maxsize=8)
+def _punct_translation_table(replace_with):
+    return dict.fromkeys(constants.PUNCT_TRANSLATE_UNICODE, replace_with)
+
+
 def replace_punct(text, replace_with=" "):
     """
     Replace punctuations from ``text`` with whitespaces (or other tokens).
     """
-    return text.translate(
-        dict.fromkeys(
-            (i for i in range(sys.maxunicode) if category(chr(i)).startswith("P")),
-            replace_with,
-        )
-    )
+    if replace_with == "":
+        return remove_punct(text)
+    return text.translate(_punct_translation_table(replace_with))
 
 
 def remove_punct(text):
