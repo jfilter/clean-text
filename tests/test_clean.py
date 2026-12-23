@@ -10,6 +10,14 @@ def test_normalize_whitespace():
     assert cleantext.normalize_whitespace(" dd\nd  ", no_line_breaks=True) == "dd d"
 
 
+def test_normalize_whitespace_preserves_breaks_after_spaces():
+    text = "left  \r\n  right"
+    assert cleantext.normalize_whitespace(text, strip_lines=False) == "left \n right"
+    assert cleantext.normalize_whitespace(text, strip_lines=False, no_line_breaks=True) == "left right"
+    assert cleantext.normalize_whitespace(text) == "left\nright"
+    assert cleantext.normalize_whitespace("a \n\n b", strip_lines=False, keep_two_line_breaks=True) == "a \n\n b"
+
+
 def test_replace_urls():
     texts = [
         [
