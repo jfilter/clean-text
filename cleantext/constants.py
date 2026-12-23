@@ -114,8 +114,9 @@ NUMBERS_REGEX = re.compile(
 
 LINEBREAK_REGEX = re.compile(r"((\r\n)|[\n\v])+")
 TWO_LINEBREAK_REGEX = re.compile(r"((\r\n)|[\n\v])+((\r\n)|[\n\v])+")
+SINGLE_LINEBREAK_REGEX = re.compile(r"((\r\n)|[\n\v])(?!((\r\n)|[\n\v]))")
 MULTI_WHITESPACE_TO_ONE_REGEX = re.compile(r"\s+")
-NONBREAKING_SPACE_REGEX = re.compile(r"(?!\n)\s+")
+NONBREAKING_SPACE_REGEX = re.compile(r"[^\S\n]+")
 
 # source: https://gist.github.com/dperini/729294
 # @jfilter: I guess it was changed
