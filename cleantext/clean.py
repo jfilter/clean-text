@@ -111,9 +111,11 @@ def normalize_whitespace(text, no_line_breaks=False, strip_lines=True, keep_two_
         text = constants.MULTI_WHITESPACE_TO_ONE_REGEX.sub(" ", text)
     else:
         if keep_two_line_breaks:
-            text = constants.NONBREAKING_SPACE_REGEX.sub(" ", constants.TWO_LINEBREAK_REGEX.sub(r"\n\n", text))
+            text = constants.TWO_LINEBREAK_REGEX.sub("\n\n", text)
+            text = constants.SINGLE_LINEBREAK_REGEX.sub("\n", text)
         else:
-            text = constants.NONBREAKING_SPACE_REGEX.sub(" ", constants.LINEBREAK_REGEX.sub(r"\n", text))
+            text = constants.LINEBREAK_REGEX.sub("\n", text)
+        text = constants.NONBREAKING_SPACE_REGEX.sub(" ", text)
 
     return text.strip()
 
