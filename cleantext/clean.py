@@ -79,7 +79,10 @@ def to_ascii_unicode(text, lang="en", no_emoji=False):
     # normalize quotes before since this improves transliteration quality
     text = fix_strange_quotes(text)
 
-    if not no_emoji:
+    if no_emoji:
+        # Some emoji transliterate to ASCII instead of disappearing (e.g. 1️⃣).
+        text = remove_emoji(text)
+    else:
         text = demojize(text, language="alias")
 
     lang = lang.lower()

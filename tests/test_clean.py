@@ -231,6 +231,18 @@ def test_remove_emojis_no_ascii():
     assert cleantext.clean("😊 you today🙅🏽🙅🏽", to_ascii=False, no_emoji=True) == "you today"
 
 
+@pytest.mark.parametrize("symbol", ["1️⃣", "#️⃣", "*️⃣", "♥️", "ℹ️", "Ⓜ️"])
+def test_remove_emoji_before_ascii_transliteration(symbol):
+    assert cleantext.clean(f"a {symbol} b", no_emoji=True) == "a b"
+    assert cleantext.to_ascii_unicode(f"a {symbol} b", no_emoji=True) == "a  b"
+
+
+def test_remove_emoji_preserves_ascii_text_and_keep_emoji_option():
+    text = "Vote 1 # * and 2️⃣"
+    assert cleantext.clean(text, no_emoji=True) == "vote 1 # * and"
+    assert cleantext.clean(text, no_emoji=False) == "vote 1 # * and 2️⃣"
+
+
 def test_remove_single_emoji():
     assert cleantext.remove_emoji("Hello 👋 world") == "Hello  world"
 
